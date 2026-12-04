@@ -127,3 +127,54 @@ textarea{min-height:80px;resize:vertical}
   body{background:#fff}
   .etapa{border:0;box-shadow:none;padding:0}
 }
+
+/* ===== celular ===== */
+.hamburguer{display:none}
+html,body{overflow-x:hidden}
+h1,h2,h3,p,dd,.preco,.dist{overflow-wrap:anywhere}
+@media (max-width:900px){
+  .topo .dentro{flex-wrap:nowrap;gap:10px;padding:8px 14px}
+  .marca{flex:1;font-size:1.05rem}
+  .so-grande{display:none}
+  .botao.cta{padding:8px 12px;font-size:.88rem}
+  .hamburguer{display:flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:40px;border:1.5px solid var(--linha);border-radius:10px;background:var(--papel);cursor:pointer;padding:0 10px}
+  .hamburguer span{display:block;height:2px;background:var(--tinta);border-radius:2px;transition:transform .2s,opacity .2s}
+  .topo.aberto .hamburguer span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .topo.aberto .hamburguer span:nth-child(2){opacity:0}
+  .topo.aberto .hamburguer span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--papel);border-bottom:1px solid var(--linha);box-shadow:0 8px 20px rgba(0,0,0,.08);flex-direction:column;padding:8px 14px 14px;gap:2px}
+  .topo.aberto .menu{display:flex}
+  .menu a{padding:12px 12px;font-size:1rem}
+}
+@media (max-width:760px){
+  main{padding:18px 14px 40px}
+  h1{font-size:1.6rem}
+  .heroi{gap:18px;padding:6px 0 20px}
+  .heroi p{font-size:1.02rem}
+  .heroi img{aspect-ratio:16/10}
+  .heroi .botao{display:block;text-align:center;margin-bottom:8px}
+  .passos{grid-template-columns:1fr}
+  .grade{grid-template-columns:1fr;gap:14px}
+  .cab-guia p{font-size:.95rem}
+  .aviso{font-size:.85rem}
+  .mapa-guia{height:260px;margin-bottom:14px}
+  /* filtros numa linha que desliza para o lado */
+  .filtros{flex-wrap:nowrap;overflow-x:auto;margin:10px -14px 14px;padding:0 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filtros::-webkit-scrollbar{display:none}
+  .filtros button{flex:0 0 auto;white-space:nowrap}
+  .filtros select{flex:0 0 auto;max-width:78vw}
+  .item .foto,.item .semfoto{aspect-ratio:16/8}
+  /* formulário */
+  .etapa{padding:16px 14px}
+  .marcas label{font-size:.9rem;padding:7px 11px}
+  .escala{gap:4px 10px}
+  .escala span:not(.pts){margin-top:8px;font-weight:600;font-size:.92rem}
+  .escala .pts{justify-content:space-between}
+  .escala .pts label{width:auto;flex:1;height:40px}
+  .nav-form{position:sticky;bottom:0;background:var(--papel);margin:18px -14px -16px;padding:12px 14px;border-top:1px solid var(--linha);border-radius:0 0 var(--raio) var(--raio)}
+  .nav-form .botao{flex:1;text-align:center;font-size:.92rem;padding:10px 8px}
+  .resumo-form .nav-form{position:static}
+  .envio .botao{flex:1 1 100%;text-align:center}
+  input,select,textarea{font-size:16px}   /* evita o zoom automático do iPhone */
+  .rodape{font-size:.78rem}
+}

@@ -11,8 +11,15 @@
   topo.className = "topo";
   topo.innerHTML = '<div class="dentro"><a class="marca" href="index.html">' + esc(C.marca || "") + '</a><nav class="menu">' +
     paginas.map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === atual ? ' class="ativo"' : "") + ">" + p[1] + "</a>"; }).join("") +
-    '</nav><a class="botao" href="formulario.html">Formulário da família</a></div>';
+    '</nav><a class="botao cta" href="formulario.html">Formulário<span class="so-grande"> da família</span></a>' +
+    '<button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button></div>';
   document.body.insertBefore(topo, document.body.firstChild);
+  var hb = topo.querySelector(".hamburguer");
+  hb.onclick = function () {
+    var aberto = topo.classList.toggle("aberto");
+    hb.setAttribute("aria-expanded", aberto);
+    hb.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  };
   var rod = document.createElement("footer");
   rod.className = "rodape";
   rod.innerHTML = esc(C.marca || "") + " · consultoria de mudança de vida para famílias no Paraguai<br>" +
