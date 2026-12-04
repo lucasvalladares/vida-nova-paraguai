@@ -16,6 +16,11 @@
   function criarMapa(itens) {
     var el = document.getElementById("mapa");
     if (!el || !window.L) return;
+    if (location.protocol === "file:") {   // o OpenStreetMap bloqueia o mapa quando a página é aberta direto do arquivo
+      el.innerHTML = '<div class="vazio" style="height:100%;display:grid;place-items:center;text-align:center">' +
+        "O mapa só aparece quando o site é aberto por um endereço de internet (http).<br>No Mac, use o endereço http://localhost:8765 ou o link publicado.</div>";
+      return;
+    }
     mapa = L.map(el, { scrollWheelZoom: false }).setView([-25.29, -57.585], 13);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(mapa);
     var pts = [];
