@@ -118,6 +118,8 @@
         { id: "consentimento", rot: "Autorizo o uso destas informações apenas para planejar a mudança da minha família.", tipo: "varias", obrig: true, ops: ["Sim, autorizo"] }
       ] }
   ];
+  window.FORM_ETAPAS = ETAPAS;                       // usado pela página perguntas.html
+  if (!document.getElementById("formulario")) return;
 
   var dados = carregar();
   var etapa = Math.min(dados.__etapa || 0, ETAPAS.length);   // ETAPAS.length = tela de resumo

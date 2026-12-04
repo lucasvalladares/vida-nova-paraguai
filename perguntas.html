@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todas as perguntas do formulário</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  .pergs h2{margin:28px 0 6px;color:var(--verde)}
+  .pergs .intro{margin:0 0 8px}
+  .pergs ol{padding-left:22px;margin:0}
+  .pergs li{margin:10px 0;line-height:1.45}
+  .pergs .tipo{font-size:.85em;color:#777}
+  .pergs .ops{font-size:.92em;color:#444;margin-top:2px}
+  .pergs .cond{font-size:.85em;color:#c4553b}
+  .pergs .rep{background:#f7f3ec;border-radius:10px;padding:10px 14px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <div class="form-caixa pergs">
+    <h1>Todas as perguntas do formulário</h1>
+    <p class="mudo">Lista completa das perguntas do <a href="formulario.html">Formulário da família</a>, numa página só. <b>*</b> = obrigatória.</p>
+    <div id="pergs"></div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="comum.js"></script>
+<script src="formulario.js"></script>
+<script>
+(function () {
+  var TIPOS = { texto: "texto curto", email: "e-mail", tel: "telefone", numero: "número", data: "data", mes: "mês/ano", area: "texto livre",
+    escolha: "escolher uma", uma: "escolher uma", varias: "pode marcar várias", escala: "nota de 1 a 5 para cada item" };
+  function nomeDe(id) {
+    var achou = "";
+    window.FORM_ETAPAS.forEach(function (e) { e.campos.forEach(function (c) { if (c.id === id) achou = c.rot; }); });
+    return achou || id;
+  }
+  function cond(c) {
+    if (!c.se) return "";
+    var r = c.se[1], neg = r[0] === "!", vals = r.replace("!", "").split("|").join(" ou ");
+    return '<div class="cond">Só aparece se “' + esc(nomeDe(c.se[0])) + "” " + (neg ? "não for " : "for ") + "“" + esc(vals) + "”</div>";
+  }
+  function item(c) {
+    var lista = c.ops || c.itens;
+    return "<li><b>" + esc(c.rot) + (c.obrig ? " *" : "") + '</b> <span class="tipo">(' + TIPOS[c.tipo] + ")</span>" +
+      (c.ajuda ? '<div class="tipo">' + esc(c.ajuda) + "</div>" : "") +
+      (lista ? '<div class="ops">' + lista.map(esc).join(" · ") + "</div>" : "") + cond(c) + "</li>";
+  }
+  var h = "";
+  window.FORM_ETAPAS.forEach(function (e, n) {
+    h += "<h2>Etapa " + (n + 1) + " — " + esc(e.titulo) + "</h2>" + (e.intro ? '<p class="intro mudo">' + esc(e.intro) + "</p>" : "") +
+      "<ol>" + e.campos.map(item).join("") + "</ol>";
+    if (e.repetir) h += '<div class="rep"><b>Para cada ' + esc(e.repetir.nome.toLowerCase()) + ":</b><ol>" + e.repetir.campos.map(item).join("") + "</ol></div>";
+  });
+  document.getElementById("pergs").innerHTML = h;
+})();
+</script>
+</body>
+</html>
