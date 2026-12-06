@@ -353,7 +353,7 @@
     };
     document.getElementById("env-mail").onclick = function () {
       var bt = this; bt.disabled = true; status("", "Enviando…");
-      var corpo = { _subject: "Formulário da família — " + (dados.nome || ""), _template: "box", _replyto: dados.email || "", _captcha: "false" };
+      var corpo = { _subject: (C.assuntoPrefixo ? C.assuntoPrefixo + " " : "") + "Formulário da família — " + (dados.nome || ""), _template: "box", _replyto: dados.email || "", _captcha: "false" };
       blocos().forEach(function (b) {
         var grupo = "";
         b.linhas.forEach(function (l) {
