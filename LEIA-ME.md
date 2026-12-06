@@ -3,7 +3,7 @@
 Site estático (sem servidor, sem custo). Abra `index.html` no navegador ou publique no GitHub Pages.
 
 ## Páginas
-- `formulario.html` — formulário da família em 10 etapas, que guarda as respostas no aparelho. No fim, a família pode enviar por **WhatsApp**, por **e-mail** (serviço gratuito formsubmit.co) ou **baixar o PDF**.
+- `formulario.html` — formulário da família (bloco curto + etapas conforme os serviços marcados), que guarda as respostas no aparelho. No fim, a família pode enviar por **WhatsApp**, por **e-mail** (serviço gratuito Web3Forms; a chave fica em `config.js` e o e-mail que recebe é o da conta web3forms.com) ou **baixar o PDF**.
 - `bairros.html`, `colegios.html`, `cursos.html`, `academias.html`, `clubes.html`, `restaurantes.html` — o guia da cidade, com mapa.
 
 ## Onde editar

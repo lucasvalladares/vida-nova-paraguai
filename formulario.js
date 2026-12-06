@@ -325,7 +325,7 @@
         return l[0] === "—" ? '<dt style="grid-column:1/-1;font-weight:700;color:var(--tinta);margin-top:8px">' + esc(l[1]) + "</dt>" : "<dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd>";
       }).join("") + "</dl>";
     });
-    var semZap = !C.whatsapp, semMail = !C.email;
+    var semZap = !C.whatsapp, semMail = !C.web3formsKey;
     h += '<div class="envio">' +
       '<button class="botao verde" id="env-zap" type="button"' + (semZap ? " disabled title=\"WhatsApp da consultoria ainda não configurado\"" : "") + ">Enviar por WhatsApp</button>" +
       '<button class="botao" id="env-mail" type="button"' + (semMail ? " disabled title=\"E-mail da consultoria ainda não configurado\"" : "") + ">Enviar por e-mail</button>" +
@@ -353,7 +353,8 @@
     };
     document.getElementById("env-mail").onclick = function () {
       var bt = this; bt.disabled = true; status("", "Enviando…");
-      var corpo = { _subject: (C.assuntoPrefixo ? C.assuntoPrefixo + " " : "") + "Formulário da família — " + (dados.nome || ""), _template: "box", _replyto: dados.email || "", _captcha: "false" };
+      var corpo = { access_key: C.web3formsKey, subject: (C.assuntoPrefixo ? C.assuntoPrefixo + " " : "") + "Formulário da família — " + (dados.nome || ""),
+        from_name: C.marca || "Formulário", replyto: dados.email || "" };
       blocos().forEach(function (b) {
         var grupo = "";
         b.linhas.forEach(function (l) {
@@ -361,8 +362,9 @@
           corpo[b.titulo + " · " + grupo + l[0]] = l[1];
         });
       });
-      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(C.email), {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corpo)
+      fetch("https://api.web3forms.com/submit", {
+        // FormData (sem cabeçalhos especiais) evita a "pré-checagem" do navegador, que alguns serviços recusam
+        method: "POST", headers: { Accept: "application/json" }, body: (function () { var fd = new FormData(); Object.keys(corpo).forEach(function (k) { fd.append(k, corpo[k]); }); return fd; })()
       }).then(function (r) { return r.json(); }).then(function (r) {
         if (String(r.success) === "true") status("ok", "Recebemos suas respostas! Vamos falar com você em breve.");
         else { status("ruim", "Não deu para enviar por e-mail agora. Tente pelo WhatsApp ou baixe o PDF."); bt.disabled = false; }
