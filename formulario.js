@@ -35,7 +35,7 @@
         { id: "escritorio_doc", rot: "Já têm um escritório ou advogado cuidando da documentação? Qual?", tipo: "texto", se: DOC },
         { id: "quem_paga", rot: "Quem vai pagar os custos da mudança?", tipo: "uma", obrig: true, ops: ["Nós mesmos", "A empresa paga tudo", "A empresa paga uma parte", "Ainda não sei"] },
         { id: "empresa", rot: "Nome da empresa ou instituição", tipo: "texto", se: ["quem_paga", "A empresa paga tudo|A empresa paga uma parte"] },
-        { id: "faixa_custo", rot: "Quanto imaginam gastar por mês para viver aqui (tudo incluído)?", tipo: "uma", ops: ["Até US$ 1.500", "US$ 1.500 a 3.000", "US$ 3.000 a 5.000", "Mais de US$ 5.000", "Ainda não sei"] }
+        { id: "faixa_custo", rot: "Quanto imaginam gastar por mês para viver aqui (tudo incluído)?", tipo: "uma", ajuda: "Valores em reais aproximados, com o dólar a R$ 5,70 (cotação de 04/12/2026).", ops: ["Até US$ 1.500 (≈ R$ 8.500)", "US$ 1.500 a 3.000 (≈ R$ 8.500 a 17.000)", "US$ 3.000 a 5.000 (≈ R$ 17.000 a 28.500)", "Mais de US$ 5.000 (≈ R$ 28.500)", "Ainda não sei"] }
       ],
       repetir: { por: "qtd_filhos", nome: "Filho(a)", prefixo: "f", campos: [
         { id: "nasc", rot: "Data de nascimento", tipo: "data", obrig: true }
