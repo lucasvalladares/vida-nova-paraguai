@@ -6,5 +6,7 @@ window.CONFIG = {
   whatsapp: "",
   // E-mail que recebe os formulários (pelo serviço gratuito formsubmit.co).
   // Na 1ª vez que alguém enviar, chega um e-mail de ativação nesse endereço: é só clicar em "Activate".
-  email: ""
+  email: "",
+  // Preço do Plano de Vida mostrado no fim do formulário (deixe "" para não mostrar preço)
+  precoPlano: "US$ 97"
 };
